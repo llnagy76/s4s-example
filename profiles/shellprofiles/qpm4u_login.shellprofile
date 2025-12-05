@@ -1,0 +1,70 @@
+################################################################################
+# Privilege Manager Shell Profile: qpm4u_login
+#
+# This shell profile permits a user to run any standard shell located in /bin, 
+# with a Privilege Manager 'wrapper', which provides keystroke logging for the 
+# entire shell session.
+# No authentication is required, as the shell is executed as the submit user, on the 
+# local host.
+#
+# The 'wrapped' shells are configured in /opt/quest/bin (e.g. pmwrapped_ksh, 
+# pmwrapped_bash, pmwrapped_csh etc).
+# Any standard shell can be "wrapped" with a QPM4U wrapper, which provides keystroke
+# logging for the entire session, but does not provide command authorization within
+# the shell. 
+# 
+# Any of the wrapped shells configured in /opt/quest/bin can be used as a login shell
+# for a user, by changing the user's login shell to the appropriate shell, e.g.
+# pmwrapped_bash, pmwrapped_ksh. This transparently provides keystroke logging for 
+# the entire login session.
+#
+################################################################################
+pf_profiledescription= "Permit user login using a standard system shell with keystroke logging";
+
+# enable this profile
+pf_enableprofile = true;
+
+# enable logging for the shell
+pf_enablekeystrokelogging= true;
+
+# authenticate the user
+pf_enableauthentication= false; 
+
+pf_allowscp= false;
+
+# shells are always local
+pf_enableremotecmds= true;
+
+# runuser to use when running the shell(s)
+pf_authuser= user;
+
+# run the shell as this group
+pf_authgroup = use_rungroup;
+
+################################################################################
+# Profile Membership
+################################################################################
+# all users permitted
+pf_authusers={
+ALL,
+};
+
+# Allow wrapped shell on any host
+pf_authsubmithosts={
+ALL,
+};
+# Allow wrapped shell on any host
+pf_authrunhosts={
+ALL,
+};
+
+# only permit the wrapped shells
+pf_allowshells={ 
+"pmshellwrapper",
+};
+
+# Only permit a standard shell, located in /bin
+pf_authpaths={
+"/bin",
+};
+

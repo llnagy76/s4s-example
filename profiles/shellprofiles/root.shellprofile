@@ -1,0 +1,99 @@
+################################################################################
+# Privilege Manager Shell Profile: root
+#
+# This shell profile permits the root user to run any Privilege Manager shell program
+# in unrestricted mode, as the root user on the local host.
+# - shell builtin commands are permitted without authorization.
+# - certain benign commands are permitted without authorization if the input to the 
+#   command is from a pipe
+# - Commands within a specified list are forbidden without authorization 
+################################################################################
+
+pf_profiledescription= "Permit unrestricted root Privilege Manager shell";
+
+#Set to true to enable this shell profile
+pf_enableprofile= true;
+
+#enable keystroke logging for this shell
+pf_enablekeystrokelogging= true;
+
+#enable authentication for this shell
+pf_enableauthentication= true;
+
+#shells are always local
+pf_enableremotecmds= true;
+
+#run the shell as root
+pf_authuser= "root";
+
+#run the shell as root's group
+pf_authgroup= use_rungroup;
+
+
+#allow batch mode ssh & scp 
+pf_allowscp= true;
+
+#Run shell in full unrestricted mode.
+pf_restricted= false;
+
+#dont authorise shell builtins to the master
+pf_checkbuiltins= false;
+
+#no readonly env vars
+pf_shellreadonly= {};
+
+#allow innocuous cmds without authorization
+pf_shellallow= {
+"(^|/)(exit|pwd|echo)$",
+};
+
+#allow pipe to innocuous common commands
+pf_shellallowpipe = {
+"(^|/)(awk|more|grep)$",
+};
+
+
+#forbid sensitive commands
+pf_shellforbid = {
+"(^|/)(passwd|kill|shutdown)$",
+};
+pf_shellreject= "You are not permitted to run this command"; 
+
+#all cmds allowed in the shell
+pf_shellcommandsaccept={
+};
+
+#all cmds allowed in the shell
+pf_shellcommandsreject={
+};
+################################################################################
+# Profile Membership
+################################################################################
+
+#only root is allowed to run this profile
+pf_authusers= { 
+"root",
+};
+
+#Allow shells on any host
+pf_authsubmithosts={
+ALL,
+};
+
+#Allow shells on any host
+pf_authrunhosts={
+ALL,
+};
+
+#allow any of these shells to provide command authorization
+#and keystroke logging for the entire shell session
+pf_allowshells={ 
+"pmksh",
+"pmcsh",
+"pmbash",
+"pmsh",
+};
+#no path restrictions
+pf_authpaths={ 
+};
+

@@ -1,0 +1,123 @@
+################################################################################
+# Privilege Manager Shell Profile: restricted
+#
+# This shell profile permits a user to run a restricted Privilege Manager shell
+# as the root user on the local host.
+#
+# - The shell is run in restricted mode, ie the following restrictions are applied:
+#    - PATH, ENV and SHELL variables are readonly
+#    - user cannot change directory
+#    - user can only run programs in $PATH
+#    - user cannot run a command identified by an absolute/relative path
+#    - user cannot use io redirection
+# - Shell builtin commands are checked as well as normal executable commands.
+# - A specified list of "dangerous" commands are forbidden, e.g. passwd, shutdown, kill.
+# - A specified list of benign commands are permitted without authrization
+# - A specified list of benign commands are permitted without authrization if the
+#   input to the command is from a pipe.
+#
+################################################################################
+
+pf_profiledescription= "Permit restricted root privilege manager shell";
+
+#set to true to this profile
+pf_enableprofile= false;
+
+# enable keystroke logging
+pf_enablekeystrokelogging= true;
+
+# require authentication
+pf_enableauthentication= true;
+
+# shells are always local
+pf_enableremotecmds= true;
+
+# run shell as root
+pf_authuser= "root";
+
+# run shell as root's group
+pf_authgroup= use_rungroup;
+
+# scp & non-interfactive ssh not allowed
+pf_allowscp= false;
+
+# run in restricted mode
+pf_restricted= true;
+
+# authorise shell builtins as if they were commands
+pf_checkbuiltins= true;
+
+pf_shellreadonly= {
+"PATH",
+"HOME",
+"LOGNAME",
+};
+
+#only innocuous cmds without authorization
+pf_shellallow= {
+"(^|/)(exit|pwd|echo)$",
+};
+
+#allow pipe to innocuous common commands
+pf_shellallowpipe = {
+"(^|/)(awk|more|grep)$",
+};
+
+# forbid sensitive commands, normal shells and cmds that allow remote execution
+pf_shellforbid = {
+"(^|/)(passwd|kill|shutdown)$",
+"(^|/)(a|b|c|k|z)?sh$",
+"(^|/)(bash|tcsh)$",
+"(^|/)nc$",
+};
+pf_shellreject= "You are not permitted to run this command";
+
+
+# all commands permitted in the shell
+pf_shellcommandsreject={
+};
+
+# all commands permitted in the shell
+pf_shellcommandsaccept={
+};
+
+pf_shellcwd= use_rundir;
+
+pf_shellpath= {
+"/usr/local/bin",
+"/usr/bin",
+"/bin",
+use_rundir,
+};
+
+
+################################################################################
+# Profile Membership
+################################################################################
+# All users permitted
+pf_authusers={
+ALL,
+};
+# Allow shells on any host
+pf_authsubmithosts={
+ALL,
+};
+
+# Allow shells on any host
+pf_authrunhosts={
+ALL,
+};
+
+# restricted mode only applicable to these shells
+pf_allowshells={
+"pmksh",
+"pmcsh",
+"pmbash",
+"pmsh"
+};
+
+#shell programs only permitted to run from these paths
+pf_authpaths={
+"/opt/quest/bin",
+"/sbin",
+};
